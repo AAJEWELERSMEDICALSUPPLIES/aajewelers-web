@@ -124,6 +124,33 @@
             color: var(--logo-green);
         }
 
+        .nav-products-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-new-badge {
+            background-color: var(--logo-green);
+            color: var(--white);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+            line-height: 1.2;
+            animation: badgePulse 2.2s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(39, 174, 96, 0);
+            }
+        }
+
         .btn-cta {
             background: var(--gradient-button);
             color: var(--white);
@@ -160,6 +187,47 @@
             margin: 0 auto;
         }
 
+        .new-products-alert {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background-color: rgba(15, 44, 74, 0.85);
+            border: 1px solid rgba(167, 243, 208, 0.55);
+            color: var(--white);
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .new-products-alert:hover {
+            transform: translateY(-2px);
+            background-color: rgba(15, 44, 74, 0.98);
+            border-color: #a7f3d0;
+        }
+
+        .alert-tag {
+            background-color: var(--logo-green);
+            color: var(--white);
+            font-size: 0.72rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            letter-spacing: 0.6px;
+        }
+
+        .alert-arrow {
+            color: #a7f3d0;
+            font-weight: 900;
+        }
+
         .hero h1 {
             font-size: clamp(2rem, 5vw, 3.2rem);
             font-weight: 900;
@@ -175,6 +243,36 @@
             margin-bottom: 35px;
             font-weight: 400;
             color: #e0f2fe;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn-secondary-link {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.14);
+            color: var(--white);
+            border: 2px solid #a7f3d0;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary-link:hover {
+            background-color: var(--logo-green);
+            border-color: var(--logo-green);
+            color: var(--white);
+            transform: translateY(-2px);
         }
 
         /* SECCIONES GENERALES */
@@ -568,6 +666,10 @@
             .hero {
                 padding: 50px 15px;
             }
+            .new-products-alert {
+                border-radius: 16px;
+                font-size: 0.82rem;
+            }
         }
     </style>
 </head>
@@ -591,7 +693,12 @@
                     <ul>
                         <li><a href="#inicio">Inicio</a></li>
                         <li><a href="#nosotros">Nosotros</a></li>
-                        <li><a href="productos.html">Productos</a></li>
+                        <li>
+                            <a href="productos.html" class="nav-products-link">
+                                <span>Productos</span>
+                                <span class="nav-new-badge">Nuevo</span>
+                            </a>
+                        </li>
                         <li><a href="#cobertura">Cobertura</a></li>
                         <li><a href="#servicio-tecnico">Servicio T&eacute;cnico</a></li>
                     </ul>
@@ -604,9 +711,17 @@
     <!-- HERO SECTION -->
     <section id="inicio" class="hero">
         <div class="hero-content">
+            <a href="productos.html" class="new-products-alert">
+                <span class="alert-tag">Novedad</span>
+                <span>Se han incorporado nuevos art&iacute;culos para la venta en el &aacute;rea de Productos</span>
+                <span class="alert-arrow">&rarr;</span>
+            </a>
             <h1>M&aacute;s all&aacute; de un inventario:<br>Equipando el futuro de la medicina</h1>
             <p>Soluciones Integrales en Equipamiento M&eacute;dico e Insumos Especializados</p>
-            <button class="btn-cta" onclick="openModal()">Solicitar Cotizaci&oacute;n Personalizada</button>
+            <div class="hero-actions">
+                <button class="btn-cta" onclick="openModal()">Solicitar Cotizaci&oacute;n Personalizada</button>
+                <a href="productos.html" class="btn-secondary-link">Ver Nuevos Art&iacute;culos</a>
+            </div>
         </div>
     </section>
 
@@ -736,129 +851,3 @@
                         <label for="hospital_clinica">Hospital / Cl&iacute;nica / Profesional de la Salud *</label>
                         <input type="text" id="hospital_clinica" name="Hospital_Clinica_Profesional">
                     </div>
-                    <div class="form-group">
-                        <label for="contacto">Persona de Contacto *</label>
-                        <input type="text" id="contacto" name="Persona_Contacto">
-                    </div>
-                    <div class="form-group">
-                        <label for="cargo">Cargo *</label>
-                        <input type="text" id="cargo" name="Cargo">
-                    </div>
-                    <div class="form-group">
-                        <label for="telefono">Tel&eacute;fono *</label>
-                        <input type="tel" id="telefono" name="Telefono">
-                    </div>
-                    <div class="form-group">
-                        <label for="pais">Pa&iacute;s *</label>
-                        <input type="text" id="pais" name="Pais">
-                    </div>
-                    <div class="form-group">
-                        <label for="ciudad">Ciudad *</label>
-                        <input type="text" id="ciudad" name="Ciudad">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Correo Electr&oacute;nico *</label>
-                        <input type="email" id="email" name="Email">
-                    </div>
-                    <div class="form-group">
-                        <label for="servicio">&iquest;Qu&eacute; tipo de servicio desea? *</label>
-                        <select id="servicio" name="Tipo_Servicio">
-                            <option value="" disabled selected>Seleccione una opci&oacute;n</option>
-                            <option value="Cotizacion de Insumos">Cotizaci&oacute;n de Insumos M&eacute;dicos</option>
-                            <option value="Cotizacion de Equipos">Cotizaci&oacute;n de Equipos M&eacute;dicos</option>
-                            <option value="Mantenimiento y Reparacion">Mantenimiento y Reparaci&oacute;n de Equipos (Servicio T&eacute;cnico)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="descripcion">Descripci&oacute;n Breve del Requerimiento *</label>
-                        <textarea id="descripcion" name="Descripcion_Requerimiento" rows="4" placeholder="Indique detalles, marcas, modelos o especificaciones t&eacute;cnicas..."></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Enviar Solicitud</button>
-                </form>
-            </div>
-
-            <div id="successMessage" class="success-message">
-                <h3>&iexcl;Muchas gracias por su solicitud!</h3>
-                <p>Hemos recibido correctamente la informaci&oacute;n de su requerimiento. En muy poco tiempo, nuestro equipo de asesores especializados se pondr&aacute; en contacto con usted para brindarle la atenci&oacute;n y cotizaci&oacute;n personalizada que necesita.</p>
-                <br>
-                <button class="btn-cta" onclick="closeModal()">Cerrar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- JAVASCRIPT DE VALIDACIÓN Y ENVÍO -->
-    <script>
-        function openModal() {
-            document.getElementById('requestModal').style.display = 'flex';
-        }
-
-        function closeModal() {
-            document.getElementById('requestModal').style.display = 'none';
-            setTimeout(() => {
-                document.getElementById('formContainer').style.display = 'block';
-                document.getElementById('successMessage').style.display = 'none';
-                document.getElementById('contactForm').reset();
-                clearErrors();
-            }, 300);
-        }
-
-        function clearErrors() {
-            document.getElementById('errorAlert').style.display = 'none';
-            const fields = document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea');
-            fields.forEach(field => field.classList.remove('error-field'));
-        }
-
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            clearErrors();
-
-            const fields = document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea');
-            let formIsValid = true;
-            let firstErrorField = null;
-
-            fields.forEach(field => {
-                if (!field.value || field.value.trim() === "") {
-                    field.classList.add('error-field');
-                    formIsValid = false;
-                    if (!firstErrorField) {
-                        firstErrorField = field;
-                    }
-                }
-            });
-
-            if (!formIsValid) {
-                document.getElementById('errorAlert').style.display = 'block';
-                if (firstErrorField) {
-                    firstErrorField.focus();
-                }
-                return;
-            }
-
-            const form = event.target;
-            const formData = new FormData(form);
-
-            fetch(form.action, {
-                method: 'POST',
-                body: formData,
-                headers: { 'Accept': 'application/json' }
-            }).then(response => {
-                if (response.ok) {
-                    document.getElementById('formContainer').style.display = 'none';
-                    document.getElementById('successMessage').style.display = 'block';
-                } else {
-                    alert('Hubo un error al procesar la solicitud en el servidor. Por favor intente de nuevo.');
-                }
-            }).catch(error => {
-                alert('Hubo un error de conexión al enviar el formulario.');
-            });
-        }
-
-        window.onclick = function(event) {
-            const modal = document.getElementById('requestModal');
-            if (event.target == modal) {
-                closeModal();
-            }
-        }
-    </script>
-</body>
-</html>
