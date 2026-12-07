@@ -241,14 +241,14 @@
             box-shadow: 0 12px 30px rgba(15, 44, 74, 0.18);
         }
 
-        /* SECCIÓN DE PRODUCTOS */
+        /* SECCIÓN DE PRODUCTOS CON FOTOS */
         .products-section {
             background-color: var(--light-bg);
         }
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 25px;
             margin-top: 30px;
         }
@@ -256,12 +256,11 @@
         .product-card {
             background: var(--white);
             border-radius: 14px;
-            padding: 28px 22px;
+            overflow: hidden;
             box-shadow: 0 6px 20px rgba(0,0,0,0.06);
             border-top: 6px solid var(--logo-green);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             transition: all 0.3s ease;
         }
 
@@ -270,10 +269,26 @@
             box-shadow: 0 12px 30px rgba(28, 75, 117, 0.16);
         }
 
+        .product-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            background-color: #e2e8f0;
+        }
+
+        .product-card-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
         .product-card h3 {
             color: var(--logo-dark-blue);
             font-size: 1.2rem;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             font-weight: 800;
         }
 
@@ -295,6 +310,11 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             align-self: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .product-card .btn-cotizar:hover {
+            background: linear-gradient(135deg, #0f2c4a 0%, #1e8449 100%);
         }
 
         /* COBERTURA Y GALERÍA */
@@ -682,7 +702,7 @@
         </div>
     </section>
 
-    <!-- SECCIÓN DE PRODUCTOS -->
+    <!-- SECCIÓN DE PRODUCTOS CON FOTOS -->
     <section id="productos" class="products-section">
         <div class="container">
             <h2 class="section-title">Productos y Equipos</h2>
@@ -690,21 +710,36 @@
 
             <div class="products-grid">
                 <article class="product-card">
-                    <h3>Instrumental y Quir&oacute;fano</h3>
-                    <p>Instrumental especializado, dispositivos quirúrgicos y sistemas de precisión bajo solicitud.</p>
-                    <button class="btn-cotizar" onclick="openModal()">Cotizar</button>
+                    <img src="producto1.jpg" alt="Instrumental y Quirófano">
+                    <div class="product-card-body">
+                        <div>
+                            <h3>Instrumental y Quir&oacute;fano</h3>
+                            <p>Instrumental especializado, dispositivos quirúrgicos y sistemas de precisión bajo solicitud.</p>
+                        </div>
+                        <button class="btn-cotizar" onclick="openModal('Instrumental y Quirófano')">Cotizar</button>
+                    </div>
                 </article>
 
                 <article class="product-card">
-                    <h3>Equipos Médicos y Diagnóstico</h3>
-                    <p>Equipos clínicos y de especialidad según las especificaciones de su centro médico.</p>
-                    <button class="btn-cotizar" onclick="openModal()">Cotizar</button>
+                    <img src="producto2.jpg" alt="Equipos Médicos y Diagnóstico">
+                    <div class="product-card-body">
+                        <div>
+                            <h3>Equipos Médicos y Diagnóstico</h3>
+                            <p>Equipos clínicos y de especialidad según las especificaciones de su centro médico.</p>
+                        </div>
+                        <button class="btn-cotizar" onclick="openModal('Equipos Médicos y Diagnóstico')">Cotizar</button>
+                    </div>
                 </article>
 
                 <article class="product-card">
-                    <h3>Insumos y Bioseguridad</h3>
-                    <p>Material descartable, insumos hospitalarios y suministros de uso diario.</p>
-                    <button class="btn-cotizar" onclick="openModal()">Cotizar</button>
+                    <img src="producto3.jpg" alt="Insumos y Bioseguridad">
+                    <div class="product-card-body">
+                        <div>
+                            <h3>Insumos y Bioseguridad</h3>
+                            <p>Material descartable, insumos hospitalarios y suministros de uso diario.</p>
+                        </div>
+                        <button class="btn-cotizar" onclick="openModal('Insumos y Bioseguridad')">Cotizar</button>
+                    </div>
                 </article>
             </div>
         </div>
@@ -872,7 +907,11 @@
 
     <!-- JAVASCRIPT DE VALIDACIÓN Y ENVÍO -->
     <script>
-        function openModal() {
+        function openModal(productName) {
+            const descField = document.getElementById('descripcion');
+            if (productName && descField && descField.value.trim() === '') {
+                descField.value = 'Consulta sobre: ' + productName + '. ';
+            }
             document.getElementById('requestModal').style.display = 'flex';
         }
 
