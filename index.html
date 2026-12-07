@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* COMBINACI”N DE COLORES DEL LOGOTIPO */
+            /* COMBINACI√ìN DE COLORES DEL LOGOTIPO */
             --logo-blue: #1c4b75;
             --logo-dark-blue: #0f2c4a;
             --logo-green: #27ae60;
@@ -28,6 +28,10 @@
             margin: 0;
             padding: 0;
             font-family: 'Montserrat', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -79,7 +83,7 @@
             transform: scale(1.02);
         }
 
-        /* NAVEGACI”N ADAPTABLE */
+        /* NAVEGACI√ìN ADAPTABLE */
         .nav-bar {
             background: var(--white);
             border-top: 1px solid #e2e8f0;
@@ -203,7 +207,7 @@
             margin-right: auto;
         }
 
-        /* FILOSOFÕA */
+        /* FILOSOF√çA */
         .philosophy {
             background-color: var(--light-bg);
             border-left: 8px solid var(--logo-green);
@@ -237,7 +241,63 @@
             box-shadow: 0 12px 30px rgba(15, 44, 74, 0.18);
         }
 
-        /* COBERTURA Y GALERÕA */
+        /* SECCI√ìN DE PRODUCTOS */
+        .products-section {
+            background-color: var(--light-bg);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 28px 22px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            border-top: 6px solid var(--logo-green);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(28, 75, 117, 0.16);
+        }
+
+        .product-card h3 {
+            color: var(--logo-dark-blue);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .product-card p {
+            color: var(--slate-gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .product-card .btn-cotizar {
+            background: var(--gradient-button);
+            color: var(--white);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            align-self: flex-start;
+        }
+
+        /* COBERTURA Y GALER√çA */
         .coverage-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -308,7 +368,7 @@
             transform: scale(1.02);
         }
 
-        /* SERVICIO T…CNICO NACIONAL */
+        /* SERVICIO T√âCNICO NACIONAL */
         .tech-service {
             background: var(--gradient-brand);
             color: var(--white);
@@ -587,6 +647,7 @@
                     <ul>
                         <li><a href="#inicio">Inicio</a></li>
                         <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#productos">Productos</a></li>
                         <li><a href="#cobertura">Cobertura</a></li>
                         <li><a href="#servicio-tecnico">Servicio T&eacute;cnico</a></li>
                     </ul>
@@ -605,7 +666,7 @@
         </div>
     </section>
 
-    <!-- NUESTRA FILOSOFÕA -->
+    <!-- NUESTRA FILOSOF√çA -->
     <section id="nosotros" class="philosophy">
         <div class="container">
             <div class="philosophy-grid">
@@ -621,7 +682,35 @@
         </div>
     </section>
 
-    <!-- COBERTURA Y GALERÕA -->
+    <!-- SECCI√ìN DE PRODUCTOS -->
+    <section id="productos" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Productos y Equipos</h2>
+            <p class="section-subtitle">B&uacute;squeda y suministro de instrumental, equipos y descartables m&eacute;dicos seg&uacute;n marca, modelo o requerimiento t&eacute;cnico.</p>
+
+            <div class="products-grid">
+                <article class="product-card">
+                    <h3>Instrumental y Quir&oacute;fano</h3>
+                    <p>Instrumental especializado, dispositivos quir√∫rgicos y sistemas de precisi√≥n bajo solicitud.</p>
+                    <button class="btn-cotizar" onclick="openModal()">Cotizar</button>
+                </article>
+
+                <article class="product-card">
+                    <h3>Equipos M√©dicos y Diagn√≥stico</h3>
+                    <p>Equipos cl√≠nicos y de especialidad seg√∫n las especificaciones de su centro m√©dico.</p>
+                    <button class="btn-cotizar" onclick="openModal()">Cotizar</button>
+                </article>
+
+                <article class="product-card">
+                    <h3>Insumos y Bioseguridad</h3>
+                    <p>Material descartable, insumos hospitalarios y suministros de uso diario.</p>
+                    <button class="btn-cotizar" onclick="openModal()">Cotizar</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- COBERTURA Y GALER√çA -->
     <section id="cobertura">
         <div class="container">
             <h2 class="section-title">Cobertura Total en las Ramas de la Medicina</h2>
@@ -663,7 +752,7 @@
                 </div>
             </div>
 
-            <!-- GALERÕA DE IM¡GENES -->
+            <!-- GALER√çA DE IM√ÅGENES -->
             <div class="gallery-grid">
                 <img src="galeria1.jpg" alt="Equipamiento Quir&uacute;rgico e Instrumental">
                 <img src="galeria2.jpg" alt="Tecnolog&iacute;a de Diagn&oacute;stico y Quir&oacute;fano">
@@ -672,7 +761,7 @@
         </div>
     </section>
 
-    <!-- SERVICIO T…CNICO NACIONAL -->
+    <!-- SERVICIO T√âCNICO NACIONAL -->
     <section id="servicio-tecnico" class="tech-service">
         <div class="container">
             <h2 class="section-title">Servicio T&eacute;cnico Especializado a Nivel Nacional</h2>
@@ -723,7 +812,7 @@
                 
                 <!-- ALERTA DE CAMPOS OBLIGATORIOS -->
                 <div id="errorAlert" class="error-alert-banner">
-                    °AtenciÛn! El mensaje no ser· enviado. Debe rellenar todos los campos obligatorios seÒalados en rojo.
+                    &iexcl;Atenci&oacute;n! El mensaje no ser&aacute; enviado. Debe rellenar todos los campos obligatorios se&ntilde;alados en rojo.
                 </div>
 
                 <form id="contactForm" action="https://formspree.io/f/xyeklojj" method="POST" onsubmit="handleFormSubmit(event)" novalidate>
@@ -781,7 +870,7 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT DE VALIDACI”N Y ENVÕO -->
+    <!-- JAVASCRIPT DE VALIDACI√ìN Y ENV√çO -->
     <script>
         function openModal() {
             document.getElementById('requestModal').style.display = 'flex';
@@ -844,7 +933,7 @@
                     alert('Hubo un error al procesar la solicitud en el servidor. Por favor intente de nuevo.');
                 }
             }).catch(error => {
-                alert('Hubo un error de conexiÛn al enviar el formulario.');
+                alert('Hubo un error de conexi√≥n al enviar el formulario.');
             });
         }
 
