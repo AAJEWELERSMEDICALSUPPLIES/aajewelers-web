@@ -192,6 +192,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            cursor: zoom-in;
         }
 
         .product-card img {
@@ -216,6 +217,12 @@
             font-size: 1.2rem;
             margin-bottom: 10px;
             font-weight: 800;
+            cursor: pointer;
+            transition: color 0.25s ease;
+        }
+
+        .product-card h2:hover {
+            color: var(--logo-green);
         }
 
         .product-card p {
@@ -236,6 +243,114 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             align-self: flex-start;
+        }
+
+        /* VISOR AMPLIO PARA INSPECCIONAR IMAGEN Y DETALLES */
+        .detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 22, 38, 0.88);
+            z-index: 2100;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .detail-modal-box {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 960px;
+            max-height: 92vh;
+            border-radius: 16px;
+            border-top: 8px solid var(--logo-green);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .detail-close-btn {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 2rem;
+            line-height: 1;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--logo-dark-blue);
+            border: 1px solid #e2e8f0;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .detail-close-btn:hover {
+            color: var(--error-red);
+        }
+
+        .detail-scroll-area {
+            padding: clamp(20px, 4vw, 32px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detail-image-frame {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+        }
+
+        .detail-image-frame img {
+            max-width: 100%;
+            max-height: 68vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .detail-info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 18px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 18px;
+        }
+
+        .detail-text {
+            flex: 1 1 320px;
+        }
+
+        .detail-text h2 {
+            color: var(--logo-dark-blue);
+            font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .detail-text p {
+            color: var(--slate-gray);
+            font-size: 0.98rem;
         }
 
         footer {
@@ -259,7 +374,7 @@
             width: 100%;
             height: 100%;
             background-color: rgba(0,0,0,0.78);
-            z-index: 2000;
+            z-index: 2200;
             justify-content: center;
             align-items: center;
             padding: 15px;
@@ -408,12 +523,12 @@
         <div class="container">
             <div class="products-grid">
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto1.jpg" alt="Art&iacute;culo 1">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 1</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 1</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 1')">Cotizar</button>
@@ -421,12 +536,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto2.jpg" alt="Art&iacute;culo 2">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 2</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 2</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 2')">Cotizar</button>
@@ -434,12 +549,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto3.jpg" alt="Art&iacute;culo 3">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 3</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 3</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 3')">Cotizar</button>
@@ -447,12 +562,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto4.jpg" alt="Art&iacute;culo 4">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 4</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 4</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 4')">Cotizar</button>
@@ -460,12 +575,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto5.jpg" alt="Art&iacute;culo 5">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 5</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 5</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 5')">Cotizar</button>
@@ -473,12 +588,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto6.jpg" alt="Art&iacute;culo 6">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 6</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 6</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 6')">Cotizar</button>
@@ -486,12 +601,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto7.jpg" alt="Art&iacute;culo 7">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 7</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 7</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 7')">Cotizar</button>
@@ -499,12 +614,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto8.jpg" alt="Art&iacute;culo 8">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 8</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 8</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 8')">Cotizar</button>
@@ -512,12 +627,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto9.jpg" alt="Art&iacute;culo 9">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 9</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 9</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 9')">Cotizar</button>
@@ -525,12 +640,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto10.jpg" alt="Art&iacute;culo 10">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 10</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 10</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 10')">Cotizar</button>
@@ -538,12 +653,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto11.jpg" alt="Art&iacute;culo 11">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 11</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 11</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 11')">Cotizar</button>
@@ -551,12 +666,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto12.jpg" alt="Art&iacute;culo 12">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 12</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 12</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 12')">Cotizar</button>
@@ -564,12 +679,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto13.jpg" alt="Art&iacute;culo 13">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 13</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 13</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 13')">Cotizar</button>
@@ -577,12 +692,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto14.jpg" alt="Art&iacute;culo 14">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 14</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 14</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 14')">Cotizar</button>
@@ -590,12 +705,12 @@
                 </article>
 
                 <article class="product-card">
-                    <div class="product-img-box">
+                    <div class="product-img-box" onclick="openDetailModal(this)">
                         <img src="producto15.jpg" alt="Art&iacute;culo 15">
                     </div>
                     <div class="product-card-body">
                         <div>
-                            <h2>Art&iacute;culo 15</h2>
+                            <h2 onclick="openDetailModal(this)">Art&iacute;culo 15</h2>
                             <p>Detalles t&eacute;cnicos, disponibilidad o presentaci&oacute;n del art&iacute;culo.</p>
                         </div>
                         <button class="btn-cotizar" onclick="openModal('Art&iacute;culo 15')">Cotizar</button>
@@ -610,6 +725,25 @@
             &copy; Todos los derechos reservados. A.A JEWELERS&reg; Medical Equipment &amp; Supplies.
         </div>
     </footer>
+
+    <!-- VISOR AMPLIO DE PRODUCTO -->
+    <div id="productDetailModal" class="detail-modal">
+        <div class="detail-modal-box">
+            <button type="button" class="detail-close-btn" onclick="closeDetailModal()" aria-label="Cerrar vista ampliada">&times;</button>
+            <div class="detail-scroll-area">
+                <div class="detail-image-frame">
+                    <img id="detailImg" src="" alt="">
+                </div>
+                <div class="detail-info-bar">
+                    <div class="detail-text">
+                        <h2 id="detailTitle"></h2>
+                        <p id="detailDesc"></p>
+                    </div>
+                    <button type="button" id="detailQuoteBtn" class="btn-cta">Cotizar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div id="requestModal" class="modal">
         <div class="modal-content">
@@ -629,129 +763,4 @@
                         <input type="text" id="contacto" name="Persona_Contacto">
                     </div>
                     <div class="form-group">
-                        <label for="cargo">Cargo *</label>
-                        <input type="text" id="cargo" name="Cargo">
-                    </div>
-                    <div class="form-group">
-                        <label for="telefono">Tel&eacute;fono *</label>
-                        <input type="tel" id="telefono" name="Telefono">
-                    </div>
-                    <div class="form-group">
-                        <label for="pais">Pa&iacute;s *</label>
-                        <input type="text" id="pais" name="Pais">
-                    </div>
-                    <div class="form-group">
-                        <label for="ciudad">Ciudad *</label>
-                        <input type="text" id="ciudad" name="Ciudad">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Correo Electr&oacute;nico *</label>
-                        <input type="email" id="email" name="Email">
-                    </div>
-                    <div class="form-group">
-                        <label for="servicio">&iquest;Qu&eacute; tipo de servicio desea? *</label>
-                        <select id="servicio" name="Tipo_Servicio">
-                            <option value="" disabled selected>Seleccione una opci&oacute;n</option>
-                            <option value="Cotizacion de Insumos">Cotizaci&oacute;n de Insumos M&eacute;dicos</option>
-                            <option value="Cotizacion de Equipos">Cotizaci&oacute;n de Equipos M&eacute;dicos</option>
-                            <option value="Mantenimiento y Reparacion">Mantenimiento y Reparaci&oacute;n de Equipos (Servicio T&eacute;cnico)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="descripcion">Descripci&oacute;n Breve del Requerimiento *</label>
-                        <textarea id="descripcion" name="Descripcion_Requerimiento" rows="4" placeholder="Indique detalles, marcas, modelos o especificaciones t&eacute;cnicas..."></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Enviar Solicitud</button>
-                </form>
-            </div>
-            <div id="successMessage" class="success-message">
-                <h3>&iexcl;Muchas gracias por su solicitud!</h3>
-                <p>Hemos recibido correctamente la informaci&oacute;n de su requerimiento. En muy poco tiempo, nuestro equipo de asesores especializados se pondr&aacute; en contacto con usted para brindarle la atenci&oacute;n y cotizaci&oacute;n personalizada que necesita.</p>
-                <br>
-                <button class="btn-cta" onclick="closeModal()">Cerrar</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function openModal(productName) {
-            const descField = document.getElementById('descripcion');
-            if (productName && descField && descField.value.trim() === '') {
-                descField.value = 'Consulta sobre: ' + productName + '. ';
-            }
-            document.getElementById('requestModal').style.display = 'flex';
-        }
-
-        function closeModal() {
-            document.getElementById('requestModal').style.display = 'none';
-            setTimeout(() => {
-                document.getElementById('formContainer').style.display = 'block';
-                document.getElementById('successMessage').style.display = 'none';
-                document.getElementById('contactForm').reset();
-                clearErrors();
-            }, 300);
-        }
-
-        function clearErrors() {
-            document.getElementById('errorAlert').style.display = 'none';
-            const fields = document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea');
-            fields.forEach(field => field.classList.remove('error-field'));
-        }
-
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            clearErrors();
-
-            const fields = document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea');
-            let formIsValid = true;
-            let firstErrorField = null;
-
-            fields.forEach(field => {
-                if (!field.value || field.value.trim() === "") {
-                    field.classList.add('error-field');
-                    formIsValid = false;
-                    if (!firstErrorField) {
-                        firstErrorField = field;
-                    }
-                }
-            });
-
-            if (!formIsValid) {
-                document.getElementById('errorAlert').style.display = 'block';
-                if (firstErrorField) {
-                    firstErrorField.focus();
-                }
-                return;
-            }
-
-            const form = event.target;
-            const formData = new FormData(form);
-
-            fetch(form.action, {
-                method: 'POST',
-                body: formData,
-                headers: { 'Accept': 'application/json' }
-            }).then(response => {
-                if (response.ok) {
-                    document.getElementById('formContainer').style.display = 'none';
-                    document.getElementById('successMessage').style.display = 'block';
-                } else {
-                    alert('Hubo un error al procesar la solicitud en el servidor. Por favor intente de nuevo.');
-                }
-            }).catch(error => {
-                alert('Hubo un error de conexi&oacute;n al enviar el formulario.');
-            });
-        }
-
-        window.onclick = function(event) {
-            const modal = document.getElementById('requestModal');
-            if (event.target == modal) {
-                closeModal();
-            }
-        }
-    </script>
-</body>
-</html>
-```[cite: 2]
-
-Recuerda ajustar en cada tarjeta el nombre del archivo de imagen (`producto4.jpg`, `producto5.jpg`, etc., incluyendo mayúsculas/minúsculas exactas como `producto1.JPG` si así lo subiste a GitHub), el título, la descripción y el nombre dentro de `openModal(...)`. Si me compartes los nombres, descripciones y archivos de tus productos, te los reemplazo directo en los bloques.
+                        <label for="cargo">Cargo
