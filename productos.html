@@ -1007,4 +1007,169 @@
 
         .products-section {
             padding: clamp(45px, 7vw, 75px) 20px;
-            background-color: var(--light-bg
+            background-color: var(--light-bg);
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .catalog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+            color: var(--logo-dark-blue);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(15, 44, 74, 0.08);
+            border-top: 5px solid var(--logo-blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-top-color 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(39, 174, 96, 0.18);
+            border-top-color: var(--logo-green);
+        }
+
+        .product-img-box {
+            background-color: #ffffff;
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            cursor: zoom-in;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .product-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .product-card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 12px;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: var(--stock-bg);
+            color: var(--stock-green);
+            border: 1px solid var(--stock-border);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .product-card-body h2 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--logo-dark-blue);
+            line-height: 1.38;
+        }
+
+        .btn-cotizar {
+            width: 100%;
+            background: var(--gradient-button);
+            color: var(--white);
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 4px;
+        }
+
+        .btn-cotizar:hover {
+            background: linear-gradient(135deg, #0f2c4a 0%, #1e8449 100%);
+            transform: translateY(-1px);
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--white);
+            border-radius: 12px;
+            margin-top: 20px;
+            color: var(--logo-dark-blue);
+            font-weight: 700;
+        }
+
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.88);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .zoom-modal img {
+            max-width: 95vw;
+            max-height: 90vh;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .zoom-close {
+            position: fixed;
+            top: 18px;
+            right: 26px;
+            color: #ffffff;
+            font-size: 2.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        footer {
+            background-color: var(--logo-dark-blue);
+            color: var(--white);
+            padding: 45px 20px 25px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items:
